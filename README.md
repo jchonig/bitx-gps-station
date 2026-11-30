@@ -223,6 +223,13 @@ GitHub Actions runs lint, tests and the package build on every push to
 any branch and on pull requests, and keeps the `.deb` as a build
 artifact.
 
+[Renovate](https://docs.renovatebot.com) (`renovate.json`) opens pull
+requests for the `ruff` version in `docker/Dockerfile`, the
+markdownlint and actionlint images in the `Makefile`, and the GitHub
+Actions. Images and Actions are pinned by digest. The
+`debian:bookworm-slim` image only gets digest updates, since Bookworm
+is the oldest target. Each pull request runs the CI build.
+
 ## Releasing
 
 1. Add an entry to `debian/changelog` with the new version.
