@@ -1,0 +1,32 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "pinDigests": true,
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Lint images in the Makefile",
+      "managerFilePatterns": ["/^Makefile$/"],
+      "matchStrings": [
+        "(?:MDLINT|ACTIONLINT)\\s*:=\\s*(?<depName>[^:\\s]+):(?<currentValue>\\S+)"
+      ],
+      "datasourceTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "description": "ruff installed in the build image",
+      "managerFilePatterns": ["/^docker/Dockerfile$/"],
+      "matchStrings": ["(?<depName>ruff)==(?<currentValue>\\S+)"],
+      "datasourceTemplate": "pypi"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Bookworm is the oldest Raspberry Pi OS the package targets; only refresh its digest",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["debian"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    }
+  ]
+}
