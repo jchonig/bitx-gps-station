@@ -1,7 +1,7 @@
 # Build and test image. Bookworm matches the oldest Raspberry Pi OS the
 # package targets, so the tests run on its Python (3.11) and the .deb is
 # built with its debhelper.
-FROM debian:bookworm-slim
+FROM debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
