@@ -4,7 +4,7 @@ IMAGE      := bitx-gps-station-build
 DOCKER     := docker run --rm -v "$(CURDIR)":/src -w /src
 RUN        := $(DOCKER) $(IMAGE)
 MDLINT     := davidanson/markdownlint-cli2:v0.24.2
-ACTIONLINT := rhysd/actionlint:1.7.4
+ACTIONLINT := rhysd/actionlint:1.7.12
 VERSION    := $(shell sed -n '1s/.*(\(.*\)).*/\1/p' debian/changelog)
 
 .PHONY: all image lint lint-python lint-shell lint-markdown lint-actions \
