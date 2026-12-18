@@ -19,7 +19,7 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 
 RUN python3 -m venv /opt/ruff \
-    && /opt/ruff/bin/pip install --no-cache-dir ruff==0.17.7 \
+    && /opt/ruff/bin/pip install --no-cache-dir ruff==0.17.8 \
     && ln -s /opt/ruff/bin/ruff /usr/local/bin/ruff
 
 WORKDIR /src
